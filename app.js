@@ -174,7 +174,7 @@ function updateServeOutcomes(plays, winner, final = true) {
   const touchActions = ["レシーブ", "トス", "スパイク", "ブロック", "ミス"];
   plays.forEach((serve, index) => {
     if (serve.play !== "サーブ") return;
-    const receivingTeam = serve.team === "A" ? "B" : "A";
+    const receivingTeam = plays.slice(index + 1).find((play) => play.team !== serve.team && ["レシーブ", "トス", "スパイク", "ブロック", "ミス"].includes(play.play))?.team;
     const later = plays.slice(index + 1);
     const opponentTouches = later.filter((play) => play.team === receivingTeam && touchActions.includes(play.play));
     const firstTouch = opponentTouches[0] || null;
@@ -195,7 +195,7 @@ function receptionAttempts(plays, final = true) {
   const attempts = [];
   plays.forEach((serve, index) => {
     if (serve.play !== "サーブ") return;
-    const receivingTeam = serve.team === "A" ? "B" : "A";
+    const receivingTeam = plays.slice(index + 1).find((play) => play.team !== serve.team && ["レシーブ", "トス", "スパイク", "ブロック", "ミス"].includes(play.play))?.team;
     for (let i = index + 1; i < plays.length; i += 1) {
       const touch = plays[i];
       if (touch.team !== receivingTeam) continue;
@@ -720,9 +720,9 @@ function aggregateStatsGame(sourceMatches = matches, includeCurrent = false) {
     return teamKeys.get(label);
   };
   for (const source of sources) {
-    const idMap = new Map();
+    const idMap = new Map(), sideKeys = {};
     for (const side of ["A", "B"]) {
-      const label = source.teamNames?.[side] || side + "チーム", key = getTeamKey(label);
+      const label = source.teamNames?.[side] || side + "チーム", key = getTeamKey(label); sideKeys[side] = key;
       for (const player of source.teams?.[side] || []) {
         const id = "aggregate-" + encodeURIComponent(label) + "-" + encodeURIComponent(player.name);
         idMap.set(player.id, id);
@@ -735,7 +735,7 @@ function aggregateStatsGame(sourceMatches = matches, includeCurrent = false) {
       if (!result.teams[key].some((p) => p.id === playerId)) result.teams[key].push({ id: playerId, name: play.player || "選手", position: play.position || "OH" });
       return { ...play, team: key, player_id: playerId };
     });
-    for (const rally of source.rallies || []) result.rallies.push({ ...rally, plays: mapPlays(rally.plays) });
+    for (const rally of source.rallies || []) result.rallies.push({ ...rally, winner: sideKeys[rally.winner] || rally.winner, plays: mapPlays(rally.plays) });
     result.pending.push(...mapPlays(source.pending));
   }
   return result;
