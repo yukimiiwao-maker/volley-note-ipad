@@ -129,15 +129,15 @@ async function seedSVLeagueTeams() {
       });
       if (existing) {
         if (JSON.stringify(existing.players) !== JSON.stringify(players) || (!existing.customized && (existing.title !== team.title || existing.teamName !== team.team_name || existing.category !== "SVリーグ"))) changed = true;
-        if (existing.customized && !existing.category) { existing.category = "SVリーグ"; changed = true; }
+        if (existing.customized && JSON.stringify(existing.players) !== JSON.stringify(players)) { existing.players = players; changed = true; } if (existing.customized && !existing.category) { existing.category = "SVリーグ"; changed = true; }
         if (!existing.customized) Object.assign(existing, { title: team.title, teamName: team.team_name, category: "SVリーグ", players });
       } else {
         teamTemplates.push({ id: team.id, title: team.title, teamName: team.team_name, category: "SVリーグ", players });
         changed = true;
       }
     }
-    if (changed || localStorage.getItem(SV_TEAMS_SEEDED_KEY) !== "2026-27-v3") saveTeamTemplates();
-    localStorage.setItem(SV_TEAMS_SEEDED_KEY, "2026-27-v3");
+    if (changed || localStorage.getItem(SV_TEAMS_SEEDED_KEY) !== "2026-27-v4") saveTeamTemplates();
+    localStorage.setItem(SV_TEAMS_SEEDED_KEY, "2026-27-v4");
   } catch (error) {
     console.warn("SVリーグのチーム名簿を読み込めませんでした", error);
   }
