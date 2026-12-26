@@ -8,7 +8,13 @@ const LEGACY_POSITIONS = ["OH①", "OH②", "MB①", "MB②", "OP", "S", "L"];
 const DEFAULT_ROLES = ["OH", "OH", "MB", "MB", "OP", "S", "L"];
 const PLAYS = ["サーブ", "レシーブ", "トス", "スパイク", "ブロック", "ミス"];
 const SV_LEAGUE_CATALOG = [{"id":"sv-2026-27-voreas","title":"ヴォレアス北海道（2026-27）","team_name":"ヴォレアス北海道","players":[["中道 優斗","OH"],["国京 大海","S"],["松下 彪雅","MB"],["井上 仁","MB"],["山岸 隼","S"],["ゾロトゥーヒン","OP"],["日車 恭輔","OH"],["池田 幸太","OH"],["タンメアル","OH"],["外崎 航平","L"],["荒尾 怜音","L"],["ダール","OP"],["山田 航旗","MB"],["西 宏志朗","L"],["浜田 翔太","S"],["三好 佳介","MB"],["タンメマー","MB"]]},{"id":"sv-2026-27-yellow-stars","title":"北海道イエロースターズ（2026-27）","team_name":"北海道イエロースターズ","players":[["新山 駿","L"],["中谷 薫","MB"],["住友 厚介","MB"],["渡辺 俊介","L"],["ファステランド","MB"],["久保下 航平","S"],["出口 大聖","MB"],["吉村 颯太","L"],["山田 滉太","OH"],["池田 颯太","OP"],["重留 日向","OH"],["中野 竜","OH"],["澤口 将太郎","OH"],["本澤 凌斗","S"],["早坂 心之介","S"],["張 育陞","OP"],["都築 仁","OP"],["前田 幸久","L"],["栁澤 賢","MB"],["堀内 大志","OH"],["島 波輝","MB"],["クヴァーレン","OH"]]},{"id":"sv-2026-27-tokyo-great-bears","title":"東京グレートベアーズ（2026-27）","team_name":"東京グレートベアーズ","players":[["伊藤 吏玖","MB"],["深津 旭弘","S"],["ヤン・コザメルニク","MB"],["バルトシュ・クレク","OP"],["柳田 将洋","OH"],["戸嵜 嵩大","OH"],["古賀 太一郎","L"],["後藤 陸翔","OH"],["村山 豪","MB"],["大竹 壱青","MB"],["今橋 祐希","S"],["亀山 拓巳","OH"],["ルチアーノ・ヴィセンティン","OH"],["マーク・ルラ","OH"],["五頭 寛大","L"],["大前 隆貴","L"],["川野 琢磨","OH"],["黒川 竜星","S"],["近藤 蘭丸","S"],["髙島 優作","OP"]]},{"id":"sv-2026-27-shinshu-matsumoto","title":"信州松本トライデンツ（2026-27）","team_name":"信州松本トライデンツ","players":[["松本 慶彦","MB"],["ラマ","OH"],["酒井 秀輔","OP"],["千葉 貫世","MB"],["難波 宏治","L"],["赤星 伸城","S"],["ジョン","OP"],["藤原 奨太","OH"],["安原 大","MB"],["工藤 有史","OH"],["星名 勇佑","S"],["松尾 敬介","L"],["スミス","MB"],["伊藤 洸貴","S"],["佐藤 隆哉","OH"],["一条 太嘉丸","OH"],["マックレヴィン","MB"],["岸川 蓮樹","OP"],["安部 翔大","MB"]]},{"id":"sv-2026-27-toray-shizuoka","title":"東レアローズ静岡（2026-27）","team_name":"東レアローズ静岡","players":[["難波 尭弘","MB"],["新 貴裕","S"],["ヴァルガ","OH"],["ガルシア","OP"],["楠本 岳","OH"],["デアルマス","OH"],["中島 健斗","S"],["馬渡 拓巳","OH"],["重藤 トビアス赳","OH"],["藤中 颯志","L"],["山田 大貴","OH"],["エイブリル","MB"],["カネスキ","MB"],["李 博","MB"],["上條 レイモンド","MB"],["牧 大晃","OH"],["武田 大周","L"],["小野寺 瑛輝","S"],["藤井 直伸","S"]]},{"id":"sv-2026-27-jtekt-stings","title":"ジェイテクトSTINGS愛知（2026-27）","team_name":"ジェイテクトSTINGS愛知","players":[["藤中 優斗","OH"],["髙橋 健太郎","MB"],["堺 爽人","MB"],["川口 柊人","MB"],["河東 祐大","S"],["荒木 琢真","L"],["ボワイエ","OP"],["藤中 謙也","OH"],["ジャドソン","MB"],["藤原 直也","OH"],["出水 充希","OH"],["前田 一誠","S"],["高橋 和幸","L"],["岩本 大吾","MB"],["デファルコ","OH"],["高橋 慶帆","OP"]]},{"id":"sv-2026-27-wolfdogs-nagoya","title":"ウルフドッグス名古屋（2026-27）","team_name":"ウルフドッグス名古屋","players":[["山田 脩造","OH"],["澤田 晶","MB"],["深津 英臣","S"],["山﨑 真裕","MB"],["ブレーメ","MB"],["前田 凌吾","S"],["ブゲラ","OH"],["グレベニコフ","L"],["傳田 亮太","MB"],["水町 泰杜","OH"],["宮浦 健人","OP"],["市川 健太","L"],["豊田 譲","OP"],["山崎 彰都","OH"],["ジャヴォロノク","OH"],["フベル","MB"]]},{"id":"sv-2026-27-osaka-bluteon","title":"大阪ブルテオン（2026-27）","team_name":"大阪ブルテオン","players":[["中村 駿介","S"],["富田 将馬","OH"],["ブリザール","S"],["仲本 賢優","OH"],["山内 晶大","MB"],["西田 有志","OP"],["山本 智大","L"],["甲斐 優斗","OH"],["伊賀 亮平","L"],["西山 大翔","OP"],["西川 馨太郎","MB"],["バグナス","OH"],["エバデダン","MB"],["マッカーシー","MB"],["ロペス","OH"],["野添 凌","S"]]},{"id":"sv-2026-27-suntory-sunbirds","title":"サントリーサンバーズ大阪（2026-27）","team_name":"サントリーサンバーズ大阪","players":[["小野寺 太志","MB"],["佐藤 謙次","MB"],["下川 諒","S"],["パロンスキー","OH"],["関田 誠大","S"],["蔡 沛彰","MB"],["ベンタラ","OP"],["鬼木 錬","MB"],["喜入 祥充","L"],["備 一真","L"],["クリュカ","OH"],["甲斐 孝太郎","OP"],["染野 輝","OH"],["髙橋 塁","OH"],["鍬田 憲伸","OH"],["柏田 樹","MB"],["中野 倭","S"],["チチゴイ","OH"]]},{"id":"sv-2026-27-sakai-blazers","title":"日本製鉄堺ブレイザーズ（2026-27）","team_name":"日本製鉄堺ブレイザーズ","players":[["山根 大幸","MB"],["安井 恒介","OH"],["森 愛樹","L"],["高梨 健太","OH"],["秋間 直人","MB"],["大宅 真樹","S"],["渡邉 晃瑠","MB"],["江藤 巧","S"],["上村 琉乃介","OP"],["サーレマー","MB"],["中西 健裕","S"],["竹元 裕太郎","MB"],["柿崎 晃","OH"],["南口 辰揮","L"],["ネベス","OP"],["リナルディ","OH"],["ラモン","OH"]]},{"id":"sv-2026-27-hiroshima-thunders","title":"広島サンダーズ（2026-27）","team_name":"広島サンダーズ","players":[["柳北 悠李","OH"],["樋口 裕希","OH"],["西村 信","L"],["三輪 大将","MB"],["新井 雄大","OH"],["髙梨 海輝","MB"],["高木 啓士郎","L"],["坂下 純也","OH"],["西本 圭吾","MB"],["西 知恕","MB"],["金子 聖輝","S"],["山本 将平","OH"],["阿部 大樹","S"],["永露 元稀","S"],["山元 快太","OH"],["カンポス","OP"]]},{"id":"sv-2026-27-fragolad-kagoshima","title":"フラーゴラッド鹿児島（2026-27）","team_name":"フラーゴラッド鹿児島","players":[["長友 優磨","OP"],["古井 俊範","MB"],["笠利 真吾","OH"],["峯村 雄大","OH"],["原 亜久里","S"],["小森 郁己","L"],["谷口 渉","L"],["山田 大悟","MB"],["酒井 啓輔","S"],["小澤 宙輝","OH"],["迫田 郭志","OH"],["バイアム","OP"],["エルサー","OH"],["ティーニスマー","MB"],["カストロ","MB"]]}];
-const SV_LEAGUE_ADDITIONS={"sv-2026-27-hiroshima-thunders":[["モビン・ナスリ・マスタナバド","OH"],["アミン・エスマイルネザド","OP"],["當麻 理人","S"],["舛本 颯真","OH"]],"sv-2026-27-suntory-sunbirds":[["土井 柊汰","L"],["麻野 堅斗","MB"]]}; const clone = (value) => JSON.parse(JSON.stringify(value));
+// Additions confirmed after the initial 2026-27 roster was entered.
+// The 2027 intake players are included so they are available when the team is selected.
+const SV_LEAGUE_ADDITIONS = {
+  "sv-2026-27-hiroshima-thunders": [["モビン・ナスリ・マスタナバド", "OH"], ["アミン・エスマイルネザド", "OP"], ["當麻 理人", "S"], ["舛本 颯真", "OH"]],
+  "sv-2026-27-suntory-sunbirds": [["土井 柊汰", "L"], ["麻野 堅斗", "MB"]],
+};
+const clone = (value) => JSON.parse(JSON.stringify(value));
 const $ = (id) => document.getElementById(id);
 function createId() { return window.crypto?.randomUUID?.() || `vn-${Date.now()}-${Math.random().toString(16).slice(2)}`; }
 
@@ -82,9 +88,16 @@ let formAction = null;
 let svTeamSeedPromise = null;
 let selectedSavedTeamId = null;
 let openSetHistoryAfterUpdate = false;
+let lv2Screen = "main";
+let lv2SelectedPlay = "サーブ";
+let lv2ActingTeam = "A";
+let lv2MatchName = "練習試合";
+let lv2TeamNames = { A: "Aチーム", B: "Bチーム" };
+let lv2MatchNote = "";
 const confirmDialog = $("confirm-dialog");
 const formDialog = $("form-dialog");
 const formContent = $("form-content");
+let rallyHoldTimer = null, rallyHoldStart = null, rallyHoldConsumed = false;
 
 function esc(value) { return String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
 function teamName(team) { return game.teamNames?.[team] || `${team}チーム`; }
@@ -103,9 +116,78 @@ function showView(view) {
   $("team-view").hidden = view !== "teams";
   $("saved-view").hidden = view !== "saved";
   $("match-view").hidden = view !== "match";
+  $("level2-view").hidden = view !== "lv2";
+  const level2 = view === "lv2";
+  $("current-level-label").textContent = `試合記録 · Lv.${level2 ? "2" : "1"}`;
+  if (view === "lv2") {
+    lv2Screen = "main";
+    lv2SelectedPlay = "サーブ";
+    setLv2Screen("main");
+    renderLv2MatchInfo();
+    renderLv2PlaySelection();
+    renderLv2PostCourt();
+  }
   if (view === "home") renderHome();
   if (view === "saved") renderSavedView();
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function setLv2Screen(screen) {
+  lv2Screen = screen;
+  $("lv2-main-screen").hidden = screen !== "main";
+  $("lv2-entry-screen").hidden = screen !== "entry";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function renderLv2MatchInfo() {
+  const label = document.querySelector("#level2-view .lv2-match-label strong");
+  if (label) label.textContent = lv2MatchName;
+  document.querySelectorAll("#level2-view .lv2-score-team span").forEach((node, index) => {
+    node.textContent = lv2TeamNames[index === 0 ? "A" : "B"];
+  });
+  document.querySelectorAll("#lv2-main-screen .lv2-roster-a .lv2-roster-heading h2").forEach((node) => { node.textContent = lv2TeamNames.A; });
+  document.querySelectorAll("#lv2-main-screen .lv2-roster-b .lv2-roster-heading h2").forEach((node) => { node.textContent = lv2TeamNames.B; });
+  document.querySelectorAll("#lv2-main-screen .court-half-a .court-team-label, #lv2-entry-screen .court-half-a .court-team-label").forEach((node) => { node.textContent = `${lv2TeamNames.A}コート`; });
+  document.querySelectorAll("#lv2-main-screen .court-half-b .court-team-label, #lv2-entry-screen .court-half-b .court-team-label").forEach((node) => { node.textContent = `${lv2TeamNames.B}コート`; });
+}
+function renderLv2PostCourt() {
+  const headers = ["選手", "アタック打数", "決定", "ミス", "決定率", "サーブ数", "エース", "効果", "ミス", "サーブ効果率", "ブロック得点", "レセプション数", "成功", "ミス", "返球率"];
+  const teamStats = (team) => `<details class="lv2-team-stats" open><summary>${lv2TeamNames[team]}の選手成績</summary><div class="table-scroll"><table><thead><tr>${headers.map((header) => `<th>${header}</th>`).join("")}</tr></thead><tbody>${[1,2,3,4,5,6].map((n) => `<tr><td>選手${team}${n}</td>${headers.slice(1).map(() => "<td>—</td>").join("")}</tr>`).join("")}</tbody></table></div></details>`;
+  const operations = `<section class="match-controls lv2-match-controls"><div class="section-heading"><div><span class="step">03</span><h2>試合操作</h2></div></div><div class="operation-grid"><button class="button operation" disabled>⏱ ${esc(lv2TeamNames.A)} タイムアウト</button><button class="button operation" disabled>⏱ ${esc(lv2TeamNames.B)} タイムアウト</button><button class="button operation" disabled>選手交代</button><button class="button operation" disabled>コートチェンジ</button><button class="button operation" disabled>セット終了</button></div><div class="operation-grid extra-operations"><button class="button operation" disabled>試合名・メモ</button><button class="button operation" disabled>試合を保存</button><button class="button operation" disabled>試合終了</button><button class="button operation" disabled>新しい試合</button></div><div class="match-meta"><strong>${esc(lv2MatchName)}</strong><span>試合中</span><p>${esc(lv2MatchNote || "試合メモはまだありません。")}</p></div><button class="button button-quiet" disabled>JSONで保存</button></section>`;
+  const stats = `<section class="lv2-live-stats"><div class="section-heading"><div><span class="step">04</span><h2>選手成績</h2></div><button class="button button-primary" data-action="lv2-open-course-stats">コース統計を見る</button></div><p class="formula">プレー記録を始めると成績に反映されます。</p><div class="lv2-team-stats-grid">${teamStats("A")}${teamStats("B")}</div></section>`;
+  const markup = operations + stats;
+  document.querySelectorAll("[data-lv2-postcourt]").forEach((container) => { container.innerHTML = markup; });
+}
+function renderLv2CourseStats() {
+  const teamSelect = $("lv2-course-team"), playerSelect = $("lv2-course-player");
+  if (!teamSelect || !playerSelect) return;
+  const team = teamSelect.value || "A";
+  teamSelect.innerHTML = ["A", "B"].map((side) => `<option value="${side}">${esc(lv2TeamNames[side])}</option>`).join("");
+  teamSelect.value = team;
+  const playerNo = playerSelect.value || "1";
+  playerSelect.innerHTML = [1,2,3,4,5,6].map((n) => `<option value="${n}">選手${team}${n}</option>`).join("");
+  playerSelect.value = playerNo;
+  $("lv2-course-player-label").textContent = `${lv2TeamNames[team]} · 選手${team}${playerNo}`;
+  document.querySelectorAll("[data-route-source]").forEach((node) => { node.textContent = lv2TeamNames[team]; });
+  document.querySelectorAll("[data-route-target]").forEach((node) => { node.textContent = lv2TeamNames[team === "A" ? "B" : "A"]; });
+}
+function openLv2CourseStats() {
+  renderLv2CourseStats();
+  const dialog = $("lv2-course-stats-dialog");
+  if (dialog && !dialog.open) dialog.showModal();
+}
+function renderLv2PlaySelection() {
+  $("lv2-entry-title").textContent = `${lv2ActingTeam}チームのプレー`;
+  const rosterHtml = (team) => `<div class="lv2-roster-heading"><h2>${lv2TeamNames[team]} · 出場6人</h2><span>ローテーション順</span></div><div class="lv2-roster-list">${[1,2,3,4,5,6].map((n, i) => {
+    const position = ["OH", "MB", "S", "OP", "MB", "OH"][i];
+    return `<div><small>${n}番 · ${position}</small><strong>選手${team}${n}</strong><span>背番号 ${String(n).padStart(2, "0")}</span></div>`;
+  }).join("")}</div>`;
+  const playHtml = `<div class="lv2-roster-heading"><h2>${lv2TeamNames[lv2ActingTeam]} · プレー内容</h2><span>${lv2SelectedPlay} · 選択中</span></div><div class="lv2-play-grid" role="group" aria-label="プレー種別">${["サーブ", "レシーブ", "トス", "スパイク", "ブロック", "エラー"].map((play) => `<button class="lv2-play-button${play === lv2SelectedPlay ? " is-selected" : ""}" aria-pressed="${play === lv2SelectedPlay}" data-action="lv2-select-play" data-play="${play}">${play}</button>`).join("")}</div>`;
+  $("lv2-entry-slot-a").innerHTML = lv2ActingTeam === "A" ? rosterHtml("A") : playHtml;
+  $("lv2-entry-slot-b").innerHTML = lv2ActingTeam === "B" ? rosterHtml("B") : playHtml;
+  document.querySelectorAll('#lv2-entry-screen [data-action="lv2-select-play"]').forEach((button) => {
+    const selected = button.dataset.play === lv2SelectedPlay;
+    button.classList.toggle("is-selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
 }
 function saveGame() {
   try {
@@ -121,23 +203,33 @@ function saveTeamTemplates() { localStorage.setItem(TEAMS_KEY, JSON.stringify(te
 async function seedSVLeagueTeams() {
   try {
     let changed = false;
-    for (const team of SV_LEAGUE_CATALOG) { const catalogPlayers = [...team.players, ...(SV_LEAGUE_ADDITIONS[team.id] || [])];
+    for (const team of SV_LEAGUE_CATALOG) {
+      const catalogPlayers = [...team.players, ...(SV_LEAGUE_ADDITIONS[team.id] || [])];
       const existing = teamTemplates.find((item) => item.id === team.id);
-      const players = existing?.customized ? [...existing.players, ...catalogPlayers.filter(([name, position]) => !existing.players.some((player) => player.name === name && player.position === position)).map(([name, position], index) => ({ id: `${team.id}-added-${index + 1}`, name, position }))] : catalogPlayers.map(([name, position], index) => {
+      const players = existing?.customized ? [...existing.players] : catalogPlayers.map(([name, position], index) => {
         const previous = existing?.players?.find((player) => player.name === name && player.position === position);
         return { id: previous?.id || `${team.id}-${index + 1}`, name, position };
       });
+      if (existing?.customized) {
+        for (const [index, [name, position]] of (SV_LEAGUE_ADDITIONS[team.id] || []).entries()) {
+          if (!players.some((player) => player.name === name && player.position === position)) {
+            players.push({ id: `${team.id}-added-${index + 1}`, name, position });
+            changed = true;
+          }
+        }
+      }
       if (existing) {
         if (JSON.stringify(existing.players) !== JSON.stringify(players) || (!existing.customized && (existing.title !== team.title || existing.teamName !== team.team_name || existing.category !== "SVリーグ"))) changed = true;
-        if (existing.customized && JSON.stringify(existing.players) !== JSON.stringify(players)) { existing.players = players; changed = true; } if (existing.customized && !existing.category) { existing.category = "SVリーグ"; changed = true; }
-        if (!existing.customized) Object.assign(existing, { title: team.title, teamName: team.team_name, category: "SVリーグ", players });
+        if (existing.customized && !existing.category) { existing.category = "SVリーグ"; changed = true; }
+        if (existing.customized) existing.players = players;
+        else Object.assign(existing, { title: team.title, teamName: team.team_name, category: "SVリーグ", players });
       } else {
         teamTemplates.push({ id: team.id, title: team.title, teamName: team.team_name, category: "SVリーグ", players });
         changed = true;
       }
     }
-    if (changed || localStorage.getItem(SV_TEAMS_SEEDED_KEY) !== "2026-27-v4") saveTeamTemplates();
-    localStorage.setItem(SV_TEAMS_SEEDED_KEY, "2026-27-v4");
+    if (changed || localStorage.getItem(SV_TEAMS_SEEDED_KEY) !== "2026-27-v3") saveTeamTemplates();
+    localStorage.setItem(SV_TEAMS_SEEDED_KEY, "2026-27-v3");
   } catch (error) {
     console.warn("SVリーグのチーム名簿を読み込めませんでした", error);
   }
@@ -174,28 +266,36 @@ function updateServeOutcomes(plays, winner, final = true) {
   const touchActions = ["レシーブ", "トス", "スパイク", "ブロック", "ミス"];
   plays.forEach((serve, index) => {
     if (serve.play !== "サーブ") return;
-    const receivingTeam = plays.slice(index + 1).find((play) => play.team !== serve.team && ["レシーブ", "トス", "スパイク", "ブロック", "ミス"].includes(play.play))?.team;
     const later = plays.slice(index + 1);
-    const opponentTouches = later.filter((play) => play.team === receivingTeam && touchActions.includes(play.play));
+    const opponentTouches = later.filter((play) => play.team !== serve.team && touchActions.includes(play.play));
     const firstTouch = opponentTouches[0] || null;
     // If the setter touches the served ball during the receiving sequence,
     // do not classify this serve. This covers both a setter's direct reception
     // and a pass followed by the setter's second contact.
     if (opponentTouches.some((play) => play.position === "S")) { delete serve.outcome; return; }
-    // Only an immediate point from the reception is an ace; if the rally continues,
-    // a later serving-team point does not turn the serve into an ace.
-    if (final && winner === serve.team && (!firstTouch || later.filter((play) => touchActions.includes(play.play)).at(-1) === firstTouch)) { serve.outcome = "エース"; return; }
-    if (firstTouch) { serve.outcome = "効果"; return; }
-    if (!final) { delete serve.outcome; return; }
-    if (later.some((play) => play.team === serve.team && play.play === "ミス")) { serve.outcome = "ミス"; return; }
-    serve.outcome = "ミス";
+    const laterTouches = later.filter((play) => touchActions.includes(play.play));
+    if (!firstTouch) {
+      if (!final) { delete serve.outcome; return; }
+      serve.outcome = winner === serve.team ? "エース" : "ミス";
+      return;
+    }
+    // Count an ace after a reception only when that reception itself ends the
+    // rally for the serving team. If play continues, the serve can be an
+    // effective serve, but cannot be retroactively credited as an ace.
+    if (final && winner === serve.team && laterTouches.at(-1) === firstTouch) {
+      serve.outcome = "エース";
+      return;
+    }
+    serve.outcome = "効果";
   });
 }
 function receptionAttempts(plays, final = true) {
   const attempts = [];
   plays.forEach((serve, index) => {
     if (serve.play !== "サーブ") return;
-    const receivingTeam = plays.slice(index + 1).find((play) => play.team !== serve.team && ["レシーブ", "トス", "スパイク", "ブロック", "ミス"].includes(play.play))?.team;
+    const touchActions = ["レシーブ", "トス", "スパイク", "ブロック", "ミス"];
+    const receivingTeam = plays.slice(index + 1).find((play) => play.team !== serve.team && touchActions.includes(play.play))?.team;
+    if (!receivingTeam) return;
     for (let i = index + 1; i < plays.length; i += 1) {
       const touch = plays[i];
       if (touch.team !== receivingTeam) continue;
@@ -226,9 +326,9 @@ function markWinningSpike(plays, winner) {
 }
 function markBlockedSpike(plays, winner) {
   const touches = new Set(["レシーブ", "トス", "スパイク", "ブロック", "ミス"]);
-  // A block is a spike error only when it directly ends the rally. Any
-  // subsequent touch means play continued, including a recovery by the
-  // blocking side followed by its counterattack.
+  // A block only turns the attack into an error when it directly ends the rally.
+  // If either team touches the ball after the block, the rally continued; do not
+  // award a block point for a later counterattack or opponent error.
   plays.forEach((spike, index) => {
     if (spike.play !== "スパイク" || spike.team === winner) return;
     const firstOpponentTouch = plays.slice(index + 1).find(
@@ -240,7 +340,11 @@ function markBlockedSpike(plays, winner) {
       if (afterBlock.length) {
         spike.outcome = "継続";
         const lastTouch = afterBlock.at(-1);
-        if (afterBlock.some((play) => play.team === firstOpponentTouch.team)) delete firstOpponentTouch.outcome; else if (lastTouch.team === spike.team) firstOpponentTouch.outcome = "得点"; else delete firstOpponentTouch.outcome;
+        // If the blocking team recovers its own block and play continues,
+        // the block did not score the point; a later rally win is separate.
+        if (afterBlock.some((play) => play.team === firstOpponentTouch.team)) delete firstOpponentTouch.outcome;
+        else if (lastTouch.team === spike.team) firstOpponentTouch.outcome = "得点";
+        else delete firstOpponentTouch.outcome;
       } else if (firstOpponentTouch === plays.at(-1)) {
         spike.outcome = "ミス";
       }
@@ -507,8 +611,17 @@ async function openNewMatchSetup() {
       + (league.length ? '<optgroup label="2026-27 男子SVリーグ">' + league.map(option).join("") + '</optgroup>' : "")
       + categories.map((category) => '<optgroup label="' + esc(category) + '">' + saved.filter((item) => teamCategory(item) === category).map(option).join("") + '</optgroup>').join("");
   };
-  const fields = '<label>試合名</label><input name="matchName" maxlength="60" placeholder="例：練習試合・地区大会"><label>Aチーム（SVリーグ・保存チーム）</label><select name="templateA">' + options() + '</select><label>Bチーム（SVリーグ・保存チーム）</label><select name="templateB">' + options() + '</select>';
+  const fields = '<label>試合名</label><input name="matchName" maxlength="60" placeholder="例：練習試合・地区大会"><label>記録方式</label><select name="recordMode"><option value="lv1">Lv.1 · 選手とプレーを記録</option><option value="lv2">Lv.2 · コート位置を記録</option></select><label>Aチーム（SVリーグ・保存チーム）</label><select name="templateA">' + options() + '</select><label>Bチーム（SVリーグ・保存チーム）</label><select name="templateB">' + options() + '</select>';
   openForm("新しい試合を始める", fields, (data) => {
+    if (data.get("recordMode") === "lv2") {
+      lv2MatchName = String(data.get("matchName")).trim() || "練習試合";
+      for (const team of ["A", "B"]) {
+        const template = teamTemplates.find((item) => item.id === data.get("template" + team));
+        lv2TeamNames[team] = template?.teamName || template?.title || `${team}チーム`;
+      }
+      showView("lv2");
+      return;
+    }
     if (hasData()) archiveCurrent();
     game = freshGame();
     game.matchName = String(data.get("matchName")).trim() || "試合";
@@ -656,11 +769,35 @@ function renderStats(target = "stats-body", g = game, scope = "all", compactTeam
 }
 function renderHistory() {
   const entries = [
-    ...game.rallies.map((rally, index) => ({ set: Number(rally.set) || 1, rally: Number(rally.number) || 0, kind: 1, index, html: `<div class="history-row"><div class="history-meta">第${rally.set}セット · Rally ${String(rally.number).padStart(3, "0")} · ${esc(teamName(rally.winner))}に得点</div><div>${(()=>{const plays=clone(rally.plays||[]);updateServeOutcomes(plays,rally.winner,true);markBlockedSpike(plays,rally.winner);return plays;})().map((play) => `${esc(teamName(play.team))} ${esc(play.position)} ${esc(play.player)} ${esc(play.play)}${play.outcome ? `（${esc(play.outcome)}）` : ""}`).join(" → ") || "プレー記録なし"}</div></div>` })),
+    ...game.rallies.map((rally, index) => {
+      const plays = clone(rally.plays || []);
+      updateServeOutcomes(plays, rally.winner, true);
+      markBlockedSpike(plays, rally.winner);
+      return { set: Number(rally.set) || 1, rally: Number(rally.number) || 0, kind: 1, index, html: `<div class="history-row history-rally-row" data-rally-index="${index}" role="button" tabindex="0" aria-label="第${rally.set}セット Rally ${String(rally.number).padStart(3, "0")}。長押しして修正"><div class="history-meta">第${rally.set}セット · Rally ${String(rally.number).padStart(3, "0")} · ${esc(teamName(rally.winner))}に得点 <small class="history-edit-hint">長押しで修正</small></div><div>${plays.map((play) => `${esc(teamName(play.team))} ${esc(play.position)} ${esc(play.player)} ${esc(play.play)}${play.outcome ? `（${esc(play.outcome)}）` : ""}`).join(" → ") || "プレー記録なし"}</div></div>` };
+    }),
     ...(game.events || []).map((item, index) => ({ set: Number(item.set) || 1, rally: Number(item.rally) || 0, kind: 0, index, html: `<div class="history-row"><div class="history-meta">第${item.set}セット · Rally ${String(item.rally).padStart(3, "0")} · ${esc(teamName(item.team))} · ${esc(item.type)}</div><div>${esc(item.detail || (item.type === "タイムアウト" ? "タイムアウトを記録" : item.type))}</div></div>` })),
   ].sort((a, b) => a.set - b.set || a.rally - b.rally || a.kind - b.kind || a.index - b.index);
   $("history-count").textContent = entries.length; $("history-list").innerHTML = entries.length ? entries.reverse().map((entry) => entry.html).join("") : '<div class="history-row">まだ記録はありません。</div>';
 }
+function cancelRallyHold() { clearTimeout(rallyHoldTimer); rallyHoldTimer = null; rallyHoldStart = null; }
+document.addEventListener("pointerdown", (event) => {
+  const row = event.target.closest(".history-rally-row");
+  if (!row || event.button !== 0) return;
+  cancelRallyHold(); rallyHoldStart = { x: event.clientX, y: event.clientY };
+  const index = Number(row.dataset.rallyIndex);
+  rallyHoldTimer = setTimeout(() => { rallyHoldConsumed = true; openRallyEditor(index); }, 600);
+});
+document.addEventListener("pointermove", (event) => {
+  if (!rallyHoldStart) return;
+  if (Math.hypot(event.clientX - rallyHoldStart.x, event.clientY - rallyHoldStart.y) > 12) cancelRallyHold();
+});
+document.addEventListener("pointerup", cancelRallyHold);
+document.addEventListener("pointercancel", cancelRallyHold);
+document.addEventListener("contextmenu", (event) => { if (event.target.closest(".history-rally-row")) event.preventDefault(); });
+document.addEventListener("click", (event) => {
+  if (!rallyHoldConsumed || !event.target.closest(".history-rally-row")) return;
+  event.preventDefault(); event.stopImmediatePropagation(); rallyHoldConsumed = false;
+}, true);
 function pointDetails(rally) {
   const plays = clone(rally.plays || []);
   updateServeOutcomes(plays, rally.winner, true);
@@ -720,9 +857,11 @@ function aggregateStatsGame(sourceMatches = matches, includeCurrent = false) {
     return teamKeys.get(label);
   };
   for (const source of sources) {
-    const idMap = new Map(), sideKeys = {};
+    const idMap = new Map();
+    const sideKeys = {};
     for (const side of ["A", "B"]) {
-      const label = source.teamNames?.[side] || side + "チーム", key = getTeamKey(label); sideKeys[side] = key;
+      const label = source.teamNames?.[side] || side + "チーム", key = getTeamKey(label);
+      sideKeys[side] = key;
       for (const player of source.teams?.[side] || []) {
         const id = "aggregate-" + encodeURIComponent(label) + "-" + encodeURIComponent(player.name);
         idMap.set(player.id, id);
@@ -741,11 +880,24 @@ function aggregateStatsGame(sourceMatches = matches, includeCurrent = false) {
   return result;
 }
 function renderHome() {
-  $("home-match-count").textContent = "保存試合 " + matches.length + "件";
-  const latest = [...matches].reverse().slice(0, 3);
-  $("home-recent-matches").innerHTML = latest.length ? latest.map((item) => {
-    const m = item.game || {}, names = m.teamNames || {}, scores = m.scores || {};
-    return '<button class="home-recent-row" data-action="open-match" data-id="' + esc(item.id) + '"><span><strong>' + esc(item.title || "試合") + '</strong><small>' + esc(names.A || "Aチーム") + ' ' + esc(scores.A || 0) + ' - ' + esc(scores.B || 0) + ' ' + esc(names.B || "Bチーム") + '</small></span><span>›</span></button>';
+  const readLv2 = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+  const lv2Stored = readLv2("volley-note-lv2-matches-v1", []);
+  const lv2Saved = (Array.isArray(lv2Stored) ? lv2Stored : []).filter((item) => item && item.id);
+  const lv2Current = readLv2("volley-note-lv2-current-v1", null);
+  const lv2ById = new Map(lv2Saved.map((item, index) => [item.id, { game: item, id: item.id, title: item.matchName, savedAt: item.savedAt || item.updatedAt || item.createdAt || index, level: "Lv.2", action: "open-saved" }]));
+  if (lv2Current?.id) lv2ById.set(lv2Current.id, { game: lv2Current, id: lv2Current.id, title: lv2Current.matchName, savedAt: lv2Current.updatedAt || lv2Current.draftUpdatedAt || lv2Current.createdAt || Date.now(), level: "Lv.2", action: "resume" });
+  const recent = [
+    ...matches.map((item) => ({ game: item.game || {}, id: item.id, title: item.title, savedAt: item.savedAt, level: "Lv.1", action: "open-match" })),
+    ...lv2ById.values(),
+  ].sort((a, b) => (Date.parse(b.savedAt) || Number(b.savedAt) || 0) - (Date.parse(a.savedAt) || Number(a.savedAt) || 0)).slice(0, 3);
+  $("home-match-count").textContent = "保存試合 " + (matches.length + lv2Saved.length) + "件";
+  $("home-recent-matches").innerHTML = recent.length ? recent.map((item) => {
+    const m = item.game || {}, names = m.teamNames || {};
+    const opponent = (names.A || "Aチーム") + " vs " + (names.B || "Bチーム");
+    const openAttrs = item.level === "Lv.2"
+      ? 'data-lv2="' + item.action + '" data-id="' + esc(item.id) + '"'
+      : 'data-action="open-match" data-id="' + esc(item.id) + '"';
+    return '<button class="home-recent-row" ' + openAttrs + '><span class="home-recent-meta"><strong>試合の種類：' + esc(item.title || m.matchName || "試合") + '</strong><small>' + item.level + '</small><small>対戦相手：' + esc(opponent) + '</small></span><span>›</span></button>';
   }).join("") : '<p class="empty-feed">保存した試合はここに表示されます。</p>';
 }
 function renderSavedView() {
@@ -804,6 +956,13 @@ document.addEventListener("click", (event) => {
   else if (action === "end-set") openSetEnd();
   else if (action === "change-court") changeCourtSides();
   else if (action === "go-home") showView("home");
+  else if (action === "mode-level1") showView("home");
+  else if (action === "mode-level2") showView("lv2");
+  else if (action === "lv2-enter-input") { lv2ActingTeam = b.dataset.team || "A"; renderLv2PlaySelection(); setLv2Screen("entry"); }
+  else if (action === "lv2-back-main") setLv2Screen("main");
+  else if (action === "lv2-select-play") { lv2SelectedPlay = b.dataset.play; renderLv2PlaySelection(); }
+  else if (action === "lv2-open-course-stats") openLv2CourseStats();
+  else if (action === "lv2-close-course-stats") $("lv2-course-stats-dialog").close();
   else if (action === "home-new-match") openNewMatchSetup();
   else if (action === "home-saved") showView("saved");
   else if (action === "home-teams") showView("teams");
@@ -929,6 +1088,7 @@ document.addEventListener("submit", (event) => {
 
 document.addEventListener("change", (event) => {
   if (event.target.id === "stats-scope") { renderStats("stats-body", game, event.target.value); return; }
+  if (event.target.id === "lv2-course-team" || event.target.id === "lv2-course-player") { renderLv2CourseStats(); return; }
   if (event.target.matches('[name="category"]')) { updateCustomCategoryField(event.target.form); return; }
   const select = event.target.closest("[data-folder-match]");
   if (!select) return;
@@ -999,9 +1159,10 @@ function recalculateRally(rally) {
   markWinningSpike(plays, rally.winner);
   markBlockedSpike(plays, rally.winner);
 }
-function openRallyEditor() {
+function openRallyEditor(index = game.rallies.length - 1) {
   if (!game.rallies.length) { showToast("修正できるラリーがありません"); return; }
-  openForm("ラリー・プレーを修正", rallyEditFields(game.rallies.length - 1), (data) => {
+  if (!Number.isInteger(index) || index < 0 || index >= game.rallies.length) { showToast("修正するラリーが見つかりません"); return; }
+  openForm("ラリー・プレーを修正", rallyEditFields(index), (data) => {
     const rally = game.rallies[Number(data.get("index"))], oldWinner = rally.winner; rally.winner = data.get("winner");
     const playIndex = Number(data.get("playIndex"));
     if (rally.plays?.length && !data.has("removePlay")) {

@@ -15,7 +15,7 @@
 </head>
 <body>
   <header class="app-header">
-    <div class="brand"><div class="brand-icon">V</div><div><strong>Volley Note</strong><small>試合記録 · Lv.1</small></div></div>
+    <div class="brand"><div class="brand-icon">V</div><div><strong>Volley Note</strong><small id="current-level-label">試合記録 · Lv.1</small></div></div>
     <div class="header-actions"><button class="text-button" data-action="go-home">ホーム</button><div class="offline-state"><span class="status-dot"></span><span id="network-label">端末に保存</span></div></div>
   </header>
 
@@ -29,6 +29,83 @@
     <div class="home-latest"><h2>最近の試合</h2><div id="home-recent-matches"></div></div>
     <p class="home-footer">記録を続けて、チームの成長を見える形に。</p>
   </section>
+
+  <main id="level2-view" class="level2-view" hidden>
+    <div class="level2-heading">
+      <div><span class="step">VOLLEY NOTE · LV.2</span><h1>試合記録</h1><p>コートと選手名簿を見ながら記録します。</p></div>
+      <div class="lv2-match-label"><strong>練習試合</strong><span>第1セット</span></div>
+    </div>
+    <section class="lv2-scorebar" aria-label="試合スコア表示"><div class="lv2-score-team"><span>Aチーム</span><strong>0</strong></div><div class="lv2-score-set"><small>SET</small><strong>1</strong></div><div class="lv2-score-team"><span>Bチーム</span><strong>0</strong></div></section>
+
+    <section id="lv2-main-screen" class="lv2-screen">
+      <div class="lv2-main-layout">
+        <aside class="lv2-roster-card lv2-roster-a" aria-label="Aチームの出場選手">
+          <div class="lv2-roster-heading"><h2>Aチーム</h2><span>出場6人 · 仮表示</span></div>
+          <div class="lv2-roster-list">
+            <div><small>1番 · OH</small><strong>選手A1</strong><span>背番号 01</span></div><div><small>2番 · MB</small><strong>選手A2</strong><span>背番号 02</span></div>
+            <div><small>3番 · S</small><strong>選手A3</strong><span>背番号 03</span></div><div><small>4番 · OP</small><strong>選手A4</strong><span>背番号 04</span></div>
+            <div><small>5番 · MB</small><strong>選手A5</strong><span>背番号 05</span></div><div><small>6番 · OH</small><strong>選手A6</strong><span>背番号 06</span></div>
+          </div>
+        </aside>
+        <aside class="lv2-roster-card lv2-roster-b" aria-label="Bチームの出場選手">
+          <div class="lv2-roster-heading"><h2>Bチーム</h2><span>出場6人 · 仮表示</span></div>
+          <div class="lv2-roster-list">
+            <div><small>1番 · OH</small><strong>選手B1</strong><span>背番号 01</span></div><div><small>2番 · MB</small><strong>選手B2</strong><span>背番号 02</span></div>
+            <div><small>3番 · S</small><strong>選手B3</strong><span>背番号 03</span></div><div><small>4番 · OP</small><strong>選手B4</strong><span>背番号 04</span></div>
+            <div><small>5番 · MB</small><strong>選手B5</strong><span>背番号 05</span></div><div><small>6番 · OH</small><strong>選手B6</strong><span>背番号 06</span></div>
+          </div>
+        </aside>
+        <div class="lv2-main-score-controls">
+          <button class="button point-a" disabled>Aチームに得点</button>
+          <button class="button button-quiet" disabled>↶ 戻る</button>
+          <button class="button button-error" disabled>ミス</button>
+          <button class="button button-quiet" disabled>↶ 1ラリー戻る</button>
+          <button class="button point-b" disabled>Bチームに得点</button>
+        </div>
+        <div class="lv2-main-court-column">
+          <div class="lv2-court-heading"><h2>コート</h2><span>記録するチーム側のコートをタップ</span></div>
+          <div class="lv2-court-runoff" aria-label="コート外の入力範囲を含むエリア">
+            <button type="button" class="lv2-outside-hitbox" data-lv2="main-runoff" aria-label="コート外を選択"></button>
+            <div class="volley-court" aria-label="プレーするチームのコートを選択">
+              <button class="court-half court-half-a" data-action="lv2-enter-input" data-team="A" aria-label="Aチームのコートを選ぶ"><span class="court-team-label">Aチームコート</span><span class="court-zone-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+              <span class="court-net" aria-hidden="true"></span>
+              <button class="court-half court-half-b" data-action="lv2-enter-input" data-team="B" aria-label="Bチームのコートを選ぶ"><span class="court-team-label">Bチームコート</span><span class="court-zone-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="lv2-postcourt" data-lv2-postcourt></div>
+    </section>
+
+    <section id="lv2-entry-screen" class="lv2-screen" hidden>
+      <div class="lv2-entry-heading"><button class="button button-quiet" data-action="lv2-back-main">‹ メイン画面</button><div><span class="step">RALLY 001</span><h2 id="lv2-entry-title">Aチームのプレー</h2></div><span class="lv2-entry-help">プレー入力中</span></div>
+      <div class="lv2-main-layout lv2-entry-layout">
+        <aside class="lv2-entry-team-slot lv2-roster-card lv2-roster-a" id="lv2-entry-slot-a" aria-label="Aチームの選手またはプレー"></aside>
+        <aside class="lv2-entry-team-slot lv2-roster-card lv2-roster-b" id="lv2-entry-slot-b" aria-label="Bチームの選手またはプレー"></aside>
+        <div class="lv2-main-score-controls">
+          <button class="button point-a" disabled>Aチームに得点</button>
+          <button class="button button-quiet" disabled>↶ 戻る</button>
+          <button class="button button-error" disabled>ミス</button>
+          <button class="button button-quiet" disabled>↶ 1ラリー戻る</button>
+          <button class="button point-b" disabled>Bチームに得点</button>
+        </div>
+        <div class="lv2-main-court-column">
+          <div class="lv2-court-heading"><h2>コート</h2><span>位置をタップしてプレーを記録</span></div>
+          <div class="lv2-court-runoff" aria-label="コート外の入力範囲を含むエリア">
+            <button type="button" class="lv2-outside-hitbox" data-lv2="runoff" aria-label="コート外の落下地点を選択"></button>
+            <div class="volley-court lv2-entry-court" aria-label="プレーするチームのコートを選択">
+              <button class="court-half court-half-a" data-action="lv2-enter-input" data-team="A" aria-label="Aチームのコートを選ぶ"><span class="court-team-label">Aチームコート</span><span class="court-zone-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+              <span class="court-net" aria-hidden="true"></span>
+              <button class="court-half court-half-b" data-action="lv2-enter-input" data-team="B" aria-label="Bチームのコートを選ぶ"><span class="court-team-label">Bチームコート</span><span class="court-zone-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="lv2-postcourt" data-lv2-postcourt></div>
+      <p class="court-caption lv2-notice">プレー種別と得点の記録操作は準備中です。</p>
+    </section>
+    <button class="button button-quiet lv2-back" data-action="go-home">ホームへ戻る</button>
+  </main>
 
   <section id="team-view" class="home-subview" hidden>
     <div class="home-subheading"><button class="text-button" data-action="go-home">‹ ホーム</button><h1>チームを作る・確認する</h1></div>
@@ -108,7 +185,21 @@
 
   <dialog id="confirm-dialog"><form method="dialog"><h2 id="confirm-title">確認</h2><p id="confirm-message"></p><div class="dialog-actions"><button class="button button-quiet" value="cancel">キャンセル</button><button class="button button-primary" id="confirm-accept" value="confirm">実行する</button></div></form></dialog>
   <dialog id="form-dialog"><form id="form-content" method="dialog"></form></dialog>
+  <dialog id="lv2-course-stats-dialog" class="lv2-course-stats-dialog" aria-labelledby="lv2-course-stats-title">
+    <div class="lv2-course-stats-content">
+      <div class="lv2-course-stats-heading"><div><span class="step">LV.2</span><h2 id="lv2-course-stats-title">コース統計</h2></div><button class="button button-quiet" data-action="lv2-close-course-stats">閉じる</button></div>
+      <div class="lv2-course-filters"><label>チーム<select id="lv2-course-team"><option value="A">Aチーム</option><option value="B">Bチーム</option></select></label><label>選手<select id="lv2-course-player"><option value="1">選手A1</option><option value="2">選手A2</option><option value="3">選手A3</option><option value="4">選手A4</option><option value="5">選手A5</option><option value="6">選手A6</option></select></label></div>
+      <p id="lv2-course-player-label" class="lv2-course-player-label">Aチーム · 選手A1</p>
+      <div class="lv2-course-legend" aria-label="コース線の凡例"><span><i class="route-legend-line route-kill"></i>決定</span><span><i class="route-legend-line route-continue"></i>ラリー継続</span><span><i class="route-legend-line route-blocked"></i>被ブロック失点</span><span><i class="route-legend-line route-blockout"></i>ブロックアウト（ブロック位置で反射）</span></div>
+      <div class="lv2-course-maps">
+        <section class="lv2-course-map-card"><h3>スパイクコース</h3><p class="lv2-route-caption"><span data-route-source>選択チーム</span>の打点から相手コートの落下点へ</p><div class="lv2-course-fullcourt" aria-label="結果別に打点から落下点へ線で示すスパイクコース図"><div class="lv2-course-zone-grid"><i data-side="source">1</i><i data-side="source">2</i><i data-side="source">3</i><i data-side="target">1</i><i data-side="target">2</i><i data-side="target">3</i><i data-side="source">4</i><i data-side="source">5</i><i data-side="source">6</i><i data-side="target">4</i><i data-side="target">5</i><i data-side="target">6</i><i data-side="source">7</i><i data-side="source">8</i><i data-side="source">9</i><i data-side="target">7</i><i data-side="target">8</i><i data-side="target">9</i></div><svg class="lv2-course-lines" viewBox="0 0 900 450" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="lv2-spike-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="context-stroke"/></marker></defs><path class="lv2-course-line route-kill" d="M250 320 L660 130" marker-end="url(#lv2-spike-arrow)"/><path class="lv2-course-line route-continue" d="M250 220 L660 300" marker-end="url(#lv2-spike-arrow)"/><path class="lv2-course-line route-blocked" d="M250 100 L330 300" marker-end="url(#lv2-spike-arrow)"/><path class="lv2-course-line route-blockout" d="M250 370 L470 249 L670 140" marker-end="url(#lv2-spike-arrow)"/><circle class="lv2-course-origin-example" cx="250" cy="370" r="6"/><circle class="lv2-course-block-touch" cx="470" cy="249" r="5"/><text x="450" y="415">表示例</text></svg><span class="lv2-course-net" aria-hidden="true"></span></div><p class="lv2-route-count">打点 → 落下点：<strong>記録なし</strong></p></section>
+        <section class="lv2-course-map-card"><h3>サーブコース</h3><p class="lv2-route-caption"><span data-route-source>選択チーム</span>のサーブ位置から相手コートの落下点へ</p><div class="lv2-course-fullcourt" aria-label="サーブ結果別に位置から落下点へ線で示すサーブコース図"><div class="lv2-course-zone-grid"><i data-side="source">1</i><i data-side="source">2</i><i data-side="source">3</i><i data-side="target">1</i><i data-side="target">2</i><i data-side="target">3</i><i data-side="source">4</i><i data-side="source">5</i><i data-side="source">6</i><i data-side="target">4</i><i data-side="target">5</i><i data-side="target">6</i><i data-side="source">7</i><i data-side="source">8</i><i data-side="source">9</i><i data-side="target">7</i><i data-side="target">8</i><i data-side="target">9</i></div><svg class="lv2-course-lines" viewBox="0 0 900 450" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="lv2-serve-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="context-stroke"/></marker></defs><path class="lv2-course-line route-kill" d="M250 110 L660 320" marker-end="url(#lv2-serve-arrow)"/><path class="lv2-course-line route-continue" d="M250 300 L660 140" marker-end="url(#lv2-serve-arrow)"/><text x="450" y="225">表示例</text></svg><span class="lv2-course-net" aria-hidden="true"></span></div><p class="lv2-route-count">サーブ位置 → 落下点：<strong>記録なし</strong></p></section>
+      </div>
+      <p class="formula lv2-course-empty">線は打点（サーブ位置）から落下点へ引く表示です。現在の線は仮の表示例で、実際のプレー位置は未記録です。</p>
+    </div>
+  </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="./app.js"></script>
+  <script src="./lv2.js"></script>
 </body>
 </html>
